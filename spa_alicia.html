@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masajes Alicia Almeida — Bienestar y Relajación</title>
+<meta name="description" content="Masajes terapéuticos y de relajación. Agenda tu cita y renueva tu energía.">
+<style>
+:root{
+  --bg:#FFF8F0; --accent:#F5A97F; --accent-2:#FFD69B; --muted:#6B6B6B; --card:#fff; --radius:18px;
+}
+body{margin:0;font-family:sans-serif;background:var(--bg);color:#111;}
+a{text-decoration:none;color:inherit;}
+.container{max-width:1100px;margin:0 auto;padding:20px;}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:12px 0;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo .mark{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:12px;}
+nav a{margin-left:12px;font-weight:600;}
+.btn-cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:8px 12px;border-radius:12px;font-weight:600;}
+.hero{position:relative;border-radius:24px;overflow:hidden;min-height:360px;display:flex;align-items:center;margin-top:12px;}
+.hero-media{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1556228720-8c7c3a3d6a9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=60');background-size:cover;background-position:center;filter:brightness(.8);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,0.12),rgba(255,255,255,0.02));}
+.hero-content{position:relative;z-index:2;padding:40px;color:#fff;display:flex;gap:20px;flex-wrap:wrap;}
+h1{font-family:sans-serif;font-size:32px;margin:0 0 10px;}
+.lead{margin:0 0 12px;font-size:16px;color:#fff;}
+.cards, .services, .gallery{display:grid;gap:12px;}
+.cards{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:12px;}
+.card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.05);}
+.card h3{margin:6px 0;}
+.card p{color:var(--muted);font-size:14px;margin:0;}
+.icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;margin-right:8px;}
+.services{grid-template-columns:1fr 1fr;}
+.services img{width:100%;height:100px;object-fit:cover;border-radius:12px;}
+.testimonials{background:rgba(255,255,255,0.8);padding:12px;border-radius:12px;}
+.gallery{grid-template-columns:repeat(3,1fr);}
+.gallery img{width:100%;height: %;object-fit:cover;border-radius:8px;}
+.contact{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;}
+.contact form, .contact .info{flex:1;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.05);}
+input, select{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid #eee;}
+.floating-cta{position:fixed;right:12px;bottom:12px;z-index:50;}
+.floating-cta a{padding:10px 14px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;display:flex;align-items:center;gap:6px;}
+@media(max-width:700px){.services{grid-template-columns:1fr;}.gallery{grid-template-columns:repeat(2,1fr);}.hero-content{padding:20px;}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo"><div class="mark">A</div><div><div style="font-weight:700;">Alicia Almeida</div><div style="font-size:12px;color:var(--muted)">Masajes • CDMX</div></div></div>
+<nav><a href="#servicios">Servicios</a><a href="#testimonios">Testimonios</a><a href="#contacto">Contacto</a><a class="btn-cta" href="#contacto">Agenda</a></nav>
+</header>
+
+<section class="hero">
+<div class="hero-media"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<div style="flex:1;min-width:280px;">
+<h1>Relaja tu cuerpo, renueva tu energía</h1>
+<p class="lead">Masajes terapéuticos y de relajación en un ambiente exclusivo.</p>
+<div class="cards">
+<div class="card"><div style="display:flex;align-items:center;"><div class="icon">A</div><div><h3>Alivia estrés</h3><p>Técnicas suaves y efectivas.</p></div></div></div>
+<div class="card"><div style="display:flex;align-items:center;"><div class="icon">V</div><div><h3>Mejora circulación</h3><p>Movimientos que activan tejidos.</p></div></div></div>
+<div class="card"><div style="display:flex;align-items:center;"><div class="icon">Masaje</div><div><h3>Masajes personalizados</h3><p>Adaptado a tus necesidades.</p></div></div></div>
+</div>
+</div>
+
+<aside style="min-width:240px;">
+<form onsubmit="return handleMiniReserve(event)">
+<h3>Reserva rápida</h3>
+<input type="text" id="rname" placeholder="Nombre" required>
+<input type="tel" id="rphone" placeholder="55 1234 5678" required>
+<select id="rserv"><option>Masaje relajante - 60 min</option><option>Masaje terapéutico - 60 min</option><option>Masaje con piedras calientes - 75 min</option><option>Masaje deportivo - 45 min</option></select>
+<div style="margin-top:8px;"><button class="btn-cta" type="submit">Reservar vía WhatsApp</button></div>
+</form>
+</aside>
+</div>
+</section>
+
+<section id="servicios" class="services">
+<h2>Servicios principales</h2>
+<div class="service"><img src="https://images.pexels.com/photos/6663367/pexels-photo-6663367.jpeg" alt="Relajante"><h3>Masaje relajante</h3><p>Sesión de 60 min con técnicas de relajación.</p></div>
+<div class="service"><img src="https://images.pexels.com/photos/6628649/pexels-photo-6628649.jpeg" alt="Terapéutico"><h3>Masaje terapéutico</h3><p>Enfoque en puntos de tensión y recuperación.</p></div>
+<div class="service"><img src="https://images.pexels.com/photos/6629530/pexels-photo-6629530.jpeg" alt="Piedras calientes"><h3>Piedras calientes</h3><p>Calor profundo y movimientos envolventes.</p></div>
+<div class="service"><img src="https://images.pexels.com/photos/27730436/pexels-photo-27730436.jpeg" alt="Deportivo"><h3>Masaje deportivo</h3><p>Preparación y recuperación musculoesquelética.</p></div>
+</section>
+
+<section class="testimonials" id="testimonios">
+<h3>Testimonios</h3>
+<p>"Increíble atención. Salí como nuevo." — Andrea</p>
+<p>"Profesionales, amables y resultados visibles." — Luis</p>
+</section>
+
+<section class="gallery">
+<img src="https://images.pexels.com/photos/6628649/pexels-photo-6628649.jpeg" alt="masaje1">
+<img src="https://images.pexels.com/photos/6188038/pexels-photo-6188038.jpeg" alt="masaje">
+<img src="https://images.pexels.com/photos/3757651/pexels-photo-3757651.jpeg" alt="">
+</section>
+
+<section id="contacto" class="contact">
+<form onsubmit="return handleContact(event)">
+<h3>Contacto</h3>
+<input type="text" id="cname" placeholder="Nombre" required>
+<input type="tel" id="cphone" placeholder="55 1234 5678" required>
+<input type="text" id="cmsg" placeholder="Mensaje" required>
+<div style="margin-top:8px;"><button type="submit" class="btn-cta">Enviar WhatsApp</button></div>
+</form>
+<aside class="info">
+<p><strong>WhatsApp:</strong> <a href="https://wa.me/5544769058" target="_blank">5544769058</a></p>
+<p>CDMX, México</p>
+</aside>
+</section>
+
+<footer>© 2025 Alicia Almeida • Todos los derechos reservados</footer>
+</div>
+
+<div class="floating-cta"><a href="https://wa.me/5544769058" target="_blank">📲 Reservar ahora</a></div>
+
+<script>
+function handleMiniReserve(e){
+  e.preventDefault();
+  const name=document.getElementById('rname').value;
+  const phone=document.getElementById('rphone').value.replace(/\D/g,'');
+  const service=document.getElementById('rserv').value;
+  const msg=encodeURIComponent(`Hola Alicia, soy ${name} y quiero reservar: ${service}. Mi teléfono: ${phone}`);
+  window.open(`https://wa.me/5544769058?text=${msg}`,'_blank');
+}
+function handleContact(e){
+  e.preventDefault();
+  const name=document.getElementById('cname').value;
+  const phone=document.getElementById('cphone').value.replace(/\D/g,'');
+  const msgtext=document.getElementById('cmsg').value;
+  const msg=encodeURIComponent(`Hola Alicia, soy ${name}, mi teléfono: ${phone}. ${msgtext}`);
+  window.open(`https://wa.me/5544769058?text=${msg}`,'_blank');
+}
+</script>
+</body>
+</html>
